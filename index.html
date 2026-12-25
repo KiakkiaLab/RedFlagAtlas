@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Red Flag Atlas - Analisi Incidenti F1</title>
+
+    <!-- Libreria CSS per i mappamondi (Leaflet) -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
+
+    <!-- Font e Stili Personalizzati -->
+    <style>
+        body, html { margin: 0; padding: 0; height: 100%; font-family: 'Helvetica', sans-serif; }
+
+        #map { height: 100vh; width: 100vw; }
+
+        /* Modale per i dettagli dell'incidente */
+        .info-pane {
+            background-color: #2c2c34;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .f1-accent { color: #0066cc; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <!-- Il contenitore della mappa -->
+    <div id="map"></div>
+
+    <!-- Script Leaflet -->
+    <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+
+    <!-- Logica del sito -->
+    <script>
+        // 1. Inizializza la mappa centrata sull'Italia per ora (esempio)
+        var map = L.map('map').setView([45.5, 9.2], 3);
+
+        // 2. Aggiungi un layer di sfondo (stile scuro o classico)
+        L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+            attribution: '&copy; OpenStreetMap contributors'
+        }).addTo(map);
+
+        // Variabile per salvare i dati caricati
+        var incidentsData = [];
+
+        // Funzione simulata per caricare i dati (in realtà li leggeremo da JSON)
+        function loadDataFromJSON() {
+            fetch('data.json')
+                .then(response => response.json())
+                .then(data => {
+                    incidentsData = data;
+                    renderMapMarkers();
+                });
+        }
+
+        // 3. Funzione per disegnare i puntini su mappa
+        function renderMapMarkers() {
+            incidentsData.forEach(incidente => {
+                var marker = L.marker([incidente.lat, incidente.long])
+                                .bindPopup(`
+                                    <div class="info-pane">
+                                        <h3>${incidente.date}</h3>
+                                        <p>${incidente.driver}: ${incidente.carrier}</p>
+                                        <p>Circuito: ${incidente.circuit}</p>
+                                        <hr>
+                                        <h4 style="color:#ff4444">Dettaglio</h4>
+                                        <p>${incidente.description}</p>
+                                    </div>
+                                `);
+
+                marker.addTo(map);
+
+                // Evento click sul marker
+                marker.on('click', function () {
+                    // Qui apriamo il popup o una scheda dedicata
+                    // Per ora usa solo il popup integrato di Leaflet
+                });
+            });
+        }
+
+        // Avvia i dati all'inizio
+        loadDataFromJSON();
+    </script>
+</body>
+</html>
