@@ -1,0 +1,62 @@
+[
+  {
+    "id": 1,
+    "circuit": "Imola",
+    "driver": "Ayrton Senna",
+    "carrier": "Williams",
+    "date": "1994-05-01",
+    "lat": 44.3439,
+    "long": 11.7167,
+    "description": "Uscita di pista alla curva del Tamburello e impatto contro il muro. Incidente mortale."
+  },
+  {
+    "id": 2,
+    "circuit": "Montreal",
+    "driver": "Robert Kubica",
+    "carrier": "BMW Sauber",
+    "date": "2007-06-10",
+    "lat": 45.5006,
+    "long": -73.5228,
+    "description": "Contatto con Jarno Trulli prima del tornante, urto contro il muro di cemento e cappottamento. Commozione cerebrale e distorsione alla caviglia."
+  },
+  {
+    "id": 3,
+    "circuit": "Suzuka",
+    "driver": "Jules Bianchi",
+    "carrier": "Marussia",
+    "date": "2014-10-05",
+    "lat": 34.8431,
+    "long": 136.5406,
+    "description": "Perdita di controllo sul bagnato e impatto contro un mezzo di recupero. Il pilota è morto il 17 luglio 2015 per le lesioni riportate."
+  },
+  {
+    "id": 4,
+    "circuit": "Silverstone",
+    "driver": "Max Verstappen",
+    "carrier": "Red Bull",
+    "date": "2021-07-18",
+    "lat": 52.0786,
+    "long": -1.0169,
+    "description": "Contatto con Lewis Hamilton alla curva Copse e violento impatto contro le barriere di pneumatici."
+  },
+  {
+    "id": 5,
+    "circuit": "Sakhir",
+    "driver": "Romain Grosjean",
+    "carrier": "Haas",
+    "date": "2020-11-29",
+    "lat": 26.0325,
+    "long": 50.5106,
+    "description": "Al primo giro la vettura sfonda il guard-rail, si spezza e prende fuoco. Il pilota esce con ustioni alle mani."
+  },
+  {
+    "id": 6,
+    "circuit": "Silverstone",
+    "driver": "Zhou Guanyu",
+    "carrier": "Alfa Romeo",
+    "date": "2022-07-03",
+    "lat": 52.0786,
+    "long": -1.0169,
+    "description": "Carambola in partenza: la vettura si capovolge, scivola oltre la ghiaia e finisce tra le barriere e la rete. L'halo protegge il pilota."
+  }
+]
